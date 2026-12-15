@@ -1,0 +1,10 @@
+package com.utkarsh.accounts.service;
+
+import com.utkarsh.accounts.dto.CustomerDto;
+
+public interface AccountService {
+/**
+ * @param customerDto - CustomerDto object
+ */
+    void createAccount(CustomerDto customerDto);
+}
