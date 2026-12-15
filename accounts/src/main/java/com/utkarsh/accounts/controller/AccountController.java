@@ -1,12 +1,24 @@
 package com.utkarsh.accounts.controller;
 
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.RestController;
+import com.utkarsh.accounts.constants.AccountConstants;
+import com.utkarsh.accounts.dto.CustomerDto;
+import com.utkarsh.accounts.dto.ResponseDto;
+import com.utkarsh.accounts.service.AccountService;
+import lombok.AllArgsConstructor;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.MediaType;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.*;
 
 @RestController
+@RequestMapping(path = "/api", produces = {MediaType.APPLICATION_JSON_VALUE})
+@AllArgsConstructor
 public class AccountController {
-    @GetMapping("/test")
-    public String test(){
-        return "Hello";
+    private AccountService accountService;
+    @PostMapping("/create")
+    public ResponseEntity<ResponseDto> createAccount(@RequestBody CustomerDto customerDto){
+        accountService.createAccount(customerDto);
+        return ResponseEntity.status(HttpStatus.CREATED).body(new ResponseDto(AccountConstants.STATUS_201, AccountConstants.MESSAGE_201));
     }
+
 }
