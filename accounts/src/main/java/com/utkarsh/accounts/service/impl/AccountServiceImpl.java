@@ -12,6 +12,7 @@ import com.utkarsh.accounts.service.AccountService;
 import lombok.AllArgsConstructor;
 import org.springframework.stereotype.Service;
 
+import java.time.LocalDateTime;
 import java.util.Optional;
 import java.util.Random;
 
@@ -30,6 +31,8 @@ public class AccountServiceImpl implements AccountService {
         if(optionalCustomer.isPresent()){
             throw new CustomerAlreadyExistsException("Customer already exists");
         }
+        customer.setCreatedBy("Anonymous");
+        customer.setCreatedAt(LocalDateTime.now());
         Customer savedCustomer = customerRepository.save(customer);
         accountRepository.save(createNewAccount(savedCustomer));
     }

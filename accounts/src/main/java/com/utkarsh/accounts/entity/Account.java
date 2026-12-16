@@ -7,6 +7,7 @@ import lombok.*;
 @Getter @Setter @ToString
 @AllArgsConstructor
 @NoArgsConstructor
+@Table(name = "account")
 public class Account extends BaseEntity{
     @Id
     @Column(name = "account_number")
