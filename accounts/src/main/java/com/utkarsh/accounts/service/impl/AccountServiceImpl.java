@@ -1,10 +1,13 @@
 package com.utkarsh.accounts.service.impl;
 
 import com.utkarsh.accounts.constants.AccountConstants;
+import com.utkarsh.accounts.dto.AccountDto;
 import com.utkarsh.accounts.dto.CustomerDto;
 import com.utkarsh.accounts.entity.Account;
 import com.utkarsh.accounts.entity.Customer;
 import com.utkarsh.accounts.exception.CustomerAlreadyExistsException;
+import com.utkarsh.accounts.exception.ResourceNotFoundException;
+import com.utkarsh.accounts.mapper.AccountMapper;
 import com.utkarsh.accounts.mapper.CustomerMapper;
 import com.utkarsh.accounts.repository.AccountRepository;
 import com.utkarsh.accounts.repository.CustomerRepository;
@@ -35,6 +38,19 @@ public class AccountServiceImpl implements AccountService {
         customer.setCreatedAt(LocalDateTime.now());
         Customer savedCustomer = customerRepository.save(customer);
         accountRepository.save(createNewAccount(savedCustomer));
+    }
+
+    @Override
+    public CustomerDto fetchAccount(String mobileNumber) {
+        Customer customer = customerRepository.findByMobileNumber(mobileNumber).orElseThrow(
+                ()-> new ResourceNotFoundException("Customer","mobileNumber",mobileNumber)
+        );
+        Account account = accountRepository.findByCustomerId(customer.getCustomerId()).orElseThrow(
+                ()-> new ResourceNotFoundException("Account","customerId",customer.getCustomerId().toString())
+        );
+        CustomerDto customerDto = CustomerMapper.mapToCustomerDto(customer,new CustomerDto());
+        customerDto.setAccountDto(AccountMapper.mapToAccountDto(account, new AccountDto()));
+        return customerDto;
     }
 
     /**

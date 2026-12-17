@@ -20,5 +20,10 @@ public class AccountController {
         accountService.createAccount(customerDto);
         return ResponseEntity.status(HttpStatus.CREATED).body(new ResponseDto(AccountConstants.STATUS_201, AccountConstants.MESSAGE_201));
     }
+    @GetMapping("/fetch")
+    public ResponseEntity<CustomerDto> fetchAccountDetails(@RequestParam String mobileNumber){
+       CustomerDto customerDto = accountService.fetchAccount(mobileNumber);
+       return ResponseEntity.status(HttpStatus.OK).body(customerDto);
+    }
 
 }
