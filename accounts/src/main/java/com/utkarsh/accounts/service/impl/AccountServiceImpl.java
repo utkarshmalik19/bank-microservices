@@ -34,8 +34,6 @@ public class AccountServiceImpl implements AccountService {
         if(optionalCustomer.isPresent()){
             throw new CustomerAlreadyExistsException("Customer already exists");
         }
-        customer.setCreatedBy("Anonymous");
-        customer.setCreatedAt(LocalDateTime.now());
         Customer savedCustomer = customerRepository.save(customer);
         accountRepository.save(createNewAccount(savedCustomer));
     }
